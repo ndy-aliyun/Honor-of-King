@@ -36,6 +36,7 @@
 import InputPanel from './components/InputPanel.vue'
 import ResultPanel from './components/ResultPanel.vue'
 import StatusPanel from './components/StatusPanel.vue'
+import api from './api'
 
 export default {
   name: 'App',
@@ -63,8 +64,7 @@ export default {
   methods: {
     async loadHeroes() {
       try {
-        const response = await fetch('http://localhost:8000/api/heroes')
-        const data = await response.json()
+        const data = await api.getHeroes()
         this.heroes = data.heroes.map(h => h.name)
       } catch (error) {
         console.error('加载英雄列表失败:', error)
@@ -79,10 +79,7 @@ export default {
       }
 
       try {
-        const response = await fetch('http://localhost:8000/api/initialize', {
-          method: 'POST'
-        })
-        const data = await response.json()
+        const data = await api.initialize()
 
         if (data.status === 'success') {
           this.agentStatus = {
@@ -106,14 +103,7 @@ export default {
       this.agentStatus.bp_strategy = 'running'
 
       try {
-        const response = await fetch('http://localhost:8000/api/analyze', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(params)
-        })
-        const data = await response.json()
+        const data = await api.analyze(params)
 
         if (data.status === 'success') {
           this.recommendations = data.data.recommendations
