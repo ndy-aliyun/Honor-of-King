@@ -26,6 +26,24 @@ class Orchestrator:
         self.analyzer = DataAnalyzerAgent(data_dir)
         self.strategist = BPStrategistAgent(data_dir)
 
+        # 检查是否需要初始化数据
+        self.auto_initialize()
+
+    def auto_initialize(self):
+        """自动初始化数据（如果数据文件不存在）"""
+        required_files = ['heroes.json', 'hero_scores.json', 'counter_graph.json', 'synergy_rules.json']
+        missing_files = []
+
+        for file in required_files:
+            filepath = os.path.join(self.data_dir, file)
+            if not os.path.exists(filepath):
+                missing_files.append(file)
+
+        if missing_files:
+            print(f"检测到缺少数据文件: {', '.join(missing_files)}")
+            print("自动执行数据初始化...")
+            self.initialize_data()
+
     def initialize_data(self) -> Dict:
         """初始化数据（一键触发数据采集和分析）"""
         print("=" * 60)
@@ -64,7 +82,7 @@ class Orchestrator:
             "timestamp": datetime.now().isoformat()
         }
 
-    def analyze_bp(self, floor: int, team_picks: List[str], enemy_picks: List[str], banned: List[str]) -> Dict:
+    def analyze_bp(self, floor: int, position: str, team_picks: List[str], enemy_picks: List[str], banned: List[str]) -> Dict:
         """执行BP分析"""
         print("=" * 60)
         print("开始BP分析")
@@ -73,7 +91,7 @@ class Orchestrator:
         self.status["bp_strategy"] = "running"
 
         try:
-            result = self.strategist.run(floor, team_picks, enemy_picks, banned)
+            result = self.strategist.run(floor, position, team_picks, enemy_picks, banned)
             self.status["bp_strategy"] = "completed"
         except Exception as e:
             self.status["bp_strategy"] = "failed"

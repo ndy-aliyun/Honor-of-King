@@ -96,9 +96,13 @@ class BPStrategistAgent:
                 return role
         return "未知"
 
-    def generate_recommendations(self, floor: int, team_picks: List[str], enemy_picks: List[str], banned: List[str], top_n: int = 5) -> Dict:
+    def generate_recommendations(self, floor: int, position: str, team_picks: List[str], enemy_picks: List[str], banned: List[str], top_n: int = 5) -> Dict:
         """生成BP推荐"""
         available = self.get_available_heroes(team_picks, enemy_picks, banned)
+
+        # 如果指定了位置，只推荐该位置的英雄
+        if position:
+            available = [h for h in available if self.get_hero_lane(h) == position]
 
         scored_heroes = []
         for hero in available:
@@ -113,10 +117,41 @@ class BPStrategistAgent:
             tier = hero_info.get('tier', 'T2')
             reasons.append(f"版本{tier}强度")
 
-            if counter_score > 60:
-                reasons.append("克制对方英雄")
-            if synergy_score > 60:
-                reasons.append("与己方阵容协同良好")
+            # 详细克制分析
+            if enemy_picks:
+                strong_against = []
+                weak_against = []
+                for enemy in enemy_picks:
+                    enemy_counter = self.calculate_counter_score(hero, [enemy])
+                    if enemy_counter > 60:
+                        strong_against.append(enemy)
+                    elif enemy_counter < 40:
+                        weak_against.append(enemy)
+
+                if strong_against:
+                    reasons.append(f"克制{', '.join(strong_against)}")
+                if weak_against:
+                    reasons.append(f"被{', '.join(weak_against)}克制")
+
+            # 详细协同分析
+            if team_picks:
+                hero_role = self.get_hero_role(hero)
+                team_roles = [self.get_hero_role(h) for h in team_picks if h in self.hero_scores]
+                synergy_roles = []
+                for rule in self.synergy_rules:
+                    condition = rule['condition']
+                    if condition.replace('team_has_', '') in team_roles:
+                        if hero_role in rule.get('synergy_roles', []):
+                            synergy_roles.append(condition.replace('team_has_', ''))
+
+                if synergy_roles:
+                    reasons.append(f"与{', '.join(synergy_roles)}英雄协同良好")
+
+            # 位置建议
+            if position:
+                hero_lane = self.get_hero_lane(hero)
+                if hero_lane == position:
+                    reasons.append(f"适合{position}")
 
             scored_heroes.append({
                 "hero": hero,
@@ -129,18 +164,29 @@ class BPStrategistAgent:
 
         return {
             "floor": floor,
+            "position": position,
             "recommendations": scored_heroes[:top_n]
         }
 
-    def run(self, floor: int, team_picks: List[str], enemy_picks: List[str], banned: List[str]):
+    def get_hero_lane(self, hero_name: str) -> str:
+        """获取英雄分路"""
+        roles_path = os.path.join(self.data_dir, 'hero_roles.json')
+        if os.path.exists(roles_path):
+            with open(roles_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                return data.get('hero_roles', {}).get(hero_name, '')
+        return ''
+
+    def run(self, floor: int, position: str, team_picks: List[str], enemy_picks: List[str], banned: List[str]):
         """运行BP策略"""
         print("=" * 50)
         print("BP策略Agent开始运行")
         print("=" * 50)
 
-        result = self.generate_recommendations(floor, team_picks, enemy_picks, banned)
+        result = self.generate_recommendations(floor, position, team_picks, enemy_picks, banned)
 
         print(f"\n楼层: {result['floor']}")
+        print(f"位置: {result['position'] or '不限'}")
         print(f"\n推荐TOP {len(result['recommendations'])}:")
         for i, rec in enumerate(result['recommendations'], 1):
             print(f"\n{i}. {rec['hero']}")

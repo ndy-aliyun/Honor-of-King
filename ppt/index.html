@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cyberpunk-neon">
+<head>
+<meta charset="utf-8">
+<title>王者荣耀智能BP系统设计</title>
+<link rel="stylesheet" href="../../.claude/skills/html-ppt/assets/fonts.css">
+<link rel="stylesheet" href="../../.claude/skills/html-ppt/assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../.claude/skills/html-ppt/assets/themes/cyberpunk-neon.css">
+<link rel="stylesheet" href="../../.claude/skills/html-ppt/assets/animations/animations.css">
+<style>
+.slide { padding: 48px 64px; }
+.slide h1, .slide h2, .slide h3 { text-shadow: 0 0 20px var(--accent-1), 0 0 40px var(--accent-1); }
+.card { border: 1px solid var(--accent-1); box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+.process-step { display: flex; align-items: center; gap: 16px; margin: 12px 0; }
+.step-num { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--accent-1); color: #000; font-weight: bold; font-size: 20px; border-radius: 50%; }
+.step-line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent-1), transparent); }
+.agent-box { border: 2px solid var(--accent-2); padding: 20px; border-radius: 12px; text-align: center; background: rgba(123, 47, 247, 0.1); }
+.agent-box h4 { color: var(--accent-2); margin-bottom: 8px; }
+.flow-arrow { font-size: 32px; color: var(--accent-1); text-align: center; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: rgba(0, 212, 255, 0.15); color: var(--accent-1); }
+tr:hover td { background: rgba(0, 212, 255, 0.05); }
+.formula { background: rgba(0, 212, 255, 0.1); padding: 16px; border-radius: 8px; font-family: monospace; border-left: 3px solid var(--accent-1); }
+.tier { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: bold; }
+.t0 { background: #ff6b6b; }
+.t1 { background: #ffa726; }
+.t2 { background: #66bb6a; }
+.t3 { background: #78909c; }
+</style>
+</head>
+<body class="deck">
+
+<!-- Slide 1: 封面 -->
+<section class="slide is-active" data-title="封面">
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <h1 style="font-size:56px; margin-bottom:24px;">王者荣耀智能BP系统</h1>
+    <p style="font-size:24px; color:var(--text-2); margin-bottom:48px;">系统设计汇报</p>
+    <div style="display:flex; gap:48px; font-size:18px; color:var(--text-3);">
+      <span>多Agent架构</span>
+      <span>智能策略推荐</span>
+      <span>实时数据分析</span>
+    </div>
+    <p style="position:absolute; bottom:48px; color:var(--text-3);">2026年5月28日</p>
+  </div>
+</section>
+
+<!-- Slide 2: 目录 -->
+<section class="slide" data-title="目录">
+  <p class="kicker">Contents · 目录</p>
+  <h2>汇报大纲</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">01</div>
+        <div><h4>项目概述</h4><p class="dim">目标、核心功能、技术栈</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">02</div>
+        <div><h4>系统架构</h4><p class="dim">4 Agent协作架构</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">03</div>
+        <div><h4>Agent详细设计</h4><p class="dim">各Agent职责与实现</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">04</div>
+        <div><h4>数据流与流程</h4><p class="dim">首次运行、BP分析流程</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">05</div>
+        <div><h4>UI设计规范</h4><p class="dim">现代科技感界面</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="h3" style="width:56px; color:var(--accent-1);">06</div>
+        <div><h4>项目结构与扩展</h4><p class="dim">目录规划、后续发展</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3: 项目概述 -->
+<section class="slide" data-title="项目概述">
+  <p class="kicker">Overview · 项目概述</p>
+  <h2>智能BP辅助系统</h2>
+  <div class="grid g3 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">项目目标</h4>
+      <p>构建智能BP辅助系统，通过多Agent架构自动化数据分析和策略推荐，用户只需输入简单信息即可获得专业BP建议</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">核心功能</h4>
+      <ul style="list-style:none; padding:0;">
+        <li>自动采集英雄数据</li>
+        <li>分析版本强度与克制关系</li>
+        <li>智能推荐最佳选择</li>
+        <li>Web界面可视化展示</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-1);">技术栈</h4>
+      <ul style="list-style:none; padding:0;">
+        <li>后端: Python + FastAPI</li>
+        <li>爬虫: Requests + BeautifulSoup</li>
+        <li>分析: Pandas + NumPy</li>
+        <li>前端: Vue 3 + Element Plus</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: 系统架构 -->
+<section class="slide" data-title="系统架构">
+  <p class="kicker">Architecture · 系统架构</p>
+  <h2>多Agent协作架构</h2>
+  <div style="margin-top:32px;">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="card" style="display:inline-block; padding:16px 32px; border-color:var(--accent-1);">
+        <h4>用户输入界面</h4>
+        <p class="dim">楼层、队友英雄、对方英雄</p>
+      </div>
+    </div>
+    <div class="flow-arrow">▼</div>
+    <div style="text-align:center; margin:24px 0;">
+      <div class="card" style="display:inline-block; padding:16px 32px; border-color:var(--accent-2);">
+        <h4>Agent 调度中心</h4>
+        <p class="dim">一键触发，串联所有Agent</p>
+      </div>
+    </div>
+    <div class="flow-arrow">▼</div>
+    <div class="grid g4 mt-l" style="margin-top:24px;">
+      <div class="agent-box">
+        <h4>Agent 1</h4>
+        <p>数据采集</p>
+      </div>
+      <div class="agent-box">
+        <h4>Agent 2</h4>
+        <p>数据分析</p>
+      </div>
+      <div class="agent-box">
+        <h4>Agent 3</h4>
+        <p>BP策略</p>
+      </div>
+      <div class="agent-box">
+        <h4>Agent 4</h4>
+        <p>结果呈现</p>
+      </div>
+    </div>
+    <div class="flow-arrow">▼</div>
+    <div class="grid g4 mt-l" style="margin-top:24px;">
+      <div class="card" style="text-align:center;"><p>爬虫数据</p></div>
+      <div class="card" style="text-align:center;"><p>分析结果</p></div>
+      <div class="card" style="text-align:center;"><p>BP建议</p></div>
+      <div class="card" style="text-align:center;"><p>Web页面</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: Agent职责表 -->
+<section class="slide" data-title="Agent职责">
+  <p class="kicker">Agents · Agent职责划分</p>
+  <h2>四大Agent职责详解</h2>
+  <div class="card mt-l" style="margin-top:32px; padding:8px;">
+    <table>
+      <thead>
+        <tr><th>Agent</th><th>职责</th><th>输入</th><th>输出</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--accent-1);">Agent 1</strong><br>数据采集</td>
+          <td>爬取英雄数据</td>
+          <td>无</td>
+          <td>heroes.json, meta_data.json, counters.json</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent-2);">Agent 2</strong><br>数据分析</td>
+          <td>分析版本强度和克制关系</td>
+          <td>JSON数据文件</td>
+          <td>hero_scores.json, counter_graph.json, synergy_rules.json</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent-1);">Agent 3</strong><br>BP策略</td>
+          <td>生成推荐建议</td>
+          <td>用户输入 + 分析结果</td>
+          <td>recommendations.json</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent-2);">Agent 4</strong><br>结果呈现</td>
+          <td>Web界面展示</td>
+          <td>recommendations.json</td>
+          <td>可视化页面</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Slide 6: Agent 1 数据采集 -->
+<section class="slide" data-title="Agent 1">
+  <p class="kicker">Agent 1 · 数据采集</p>
+  <h2>数据采集Agent</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">数据源</h4>
+      <ul>
+        <li>王者荣耀官网英雄页面</li>
+        <li>第三方数据网站（NGA、百度百科等）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">采集内容</h4>
+      <ul>
+        <li>英雄基础信息（ID、名称、定位、技能）</li>
+        <li>版本数据（胜率、登场率、禁用率）</li>
+        <li>克制关系（英雄A vs B胜率）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card mt-l" style="margin-top:24px;">
+    <h4 style="color:var(--accent-1);">输出文件</h4>
+    <div class="grid g3">
+      <div style="background:rgba(0,212,255,0.1); padding:12px; border-radius:8px; text-align:center;">
+        <code>heroes.json</code>
+        <p class="dim">英雄基础数据</p>
+      </div>
+      <div style="background:rgba(123,47,247,0.1); padding:12px; border-radius:8px; text-align:center;">
+        <code>meta_data.json</code>
+        <p class="dim">版本统计数据</p>
+      </div>
+      <div style="background:rgba(0,212,255,0.1); padding:12px; border-radius:8px; text-align:center;">
+        <code>counters.json</code>
+        <p class="dim">克制关系数据</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: Agent 2 数据分析 -->
+<section class="slide" data-title="Agent 2">
+  <p class="kicker">Agent 2 · 数据分析</p>
+  <h2>数据分析Agent</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">版本强度评分（T度）</h4>
+      <div class="formula">
+        综合评分 = 胜率×0.5 + 登场率×0.3 + 禁用率×0.2
+      </div>
+      <div style="margin-top:16px;">
+        <span class="tier t0">T0</span> 前10% 版本之子<br>
+        <span class="tier t1">T1</span> 10%-30% 强势英雄<br>
+        <span class="tier t2">T2</span> 30%-60% 中规中矩<br>
+        <span class="tier t3">T3</span> 60%后 弱势英雄
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">克制关系图谱</h4>
+      <ul style="list-style:none; padding:0;">
+        <li>强克制：胜率差 > 8%</li>
+        <li>弱克制：胜率差 5%-8%</li>
+        <li>均势：胜率差 < 5%</li>
+      </ul>
+      <h4 style="color:var(--accent-1); margin-top:24px;">阵容协同性</h4>
+      <ul>
+        <li>前中后期节奏搭配</li>
+        <li>物理/法术伤害平衡</li>
+        <li>控制/输出/坦度配比</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 8: Agent 3 BP策略 -->
+<section class="slide" data-title="Agent 3">
+  <p class="kicker">Agent 3 · BP策略</p>
+  <h2>BP策略Agent</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">输入参数</h4>
+      <div class="formula" style="font-size:14px;">
+        {<br>
+        &nbsp;&nbsp;"floor": 3,<br>
+        &nbsp;&nbsp;"team_picks": ["鲁班七号", "小乔"],<br>
+        &nbsp;&nbsp;"enemy_picks": ["李白", "貂蝉"],<br>
+        &nbsp;&nbsp;"banned": ["大乔", "盾山"]<br>
+        }
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">决策逻辑</h4>
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div><strong>筛选英雄池</strong><br>排除已选、已禁用英雄</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div><strong>多维度评分</strong><br>版本强度×0.3 + 克制×0.4 + 协同×0.3</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div><strong>排序输出</strong><br>TOP 5推荐英雄 + 推荐理由</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 9: Agent 4 结果呈现 -->
+<section class="slide" data-title="Agent 4">
+  <p class="kicker">Agent 4 · 结果呈现</p>
+  <h2>结果呈现Agent</h2>
+  <div class="mt-l" style="margin-top:32px;">
+    <div style="border:2px solid var(--accent-1); border-radius:12px; padding:24px; background:rgba(0,212,255,0.05);">
+      <h4 style="text-align:center; color:var(--accent-1); margin-bottom:16px;">界面布局示意</h4>
+      <div class="grid g2">
+        <div style="border:1px solid var(--accent-2); padding:16px; border-radius:8px;">
+          <h4 style="color:var(--accent-2);">输入区域</h4>
+          <p>楼层选择下拉框</p>
+          <p>队友已选英雄标签</p>
+          <p>对方已选英雄标签</p>
+          <p>已禁用英雄标签</p>
+          <div style="background:var(--accent-1); color:#000; padding:8px; border-radius:4px; text-align:center; margin-top:12px;">
+            <strong>开始分析</strong>
+          </div>
+        </div>
+        <div style="border:1px solid var(--accent-1); padding:16px; border-radius:8px;">
+          <h4 style="color:var(--accent-1);">推荐结果</h4>
+          <div style="background:rgba(0,212,255,0.1); padding:12px; border-radius:4px; margin-bottom:8px;">
+            <strong>TOP1: 吕布</strong><br>
+            <span class="dim">评分: 92 | T1</span><br>
+            <span class="dim">版本T1强度、克制李白、配合小乔</span>
+          </div>
+          <div style="background:rgba(123,47,247,0.1); padding:12px; border-radius:4px;">
+            <strong>TOP2: 花木兰</strong><br>
+            <span class="dim">评分: 88 | T1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: 数据流 -->
+<section class="slide" data-title="数据流">
+  <p class="kicker">Data Flow · 数据流</p>
+  <h2>系统运行流程</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">首次运行流程</h4>
+      <div class="process-step"><div class="step-num">1</div><div>启动后端服务</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">2</div><div>用户访问Web界面</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">3</div><div>点击"初始化数据"</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">4</div><div>Agent 1 采集数据</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">5</div><div>Agent 2 分析生成评分</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">6</div><div>系统就绪</div><div class="step-line"></div></div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">BP分析流程</h4>
+      <div class="process-step"><div class="step-num">1</div><div>用户输入信息</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">2</div><div>点击"开始分析"</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">3</div><div>Agent 3 读取分析结果</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">4</div><div>计算推荐</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">5</div><div>返回TOP 5英雄</div><div class="step-line"></div></div>
+      <div class="process-step"><div class="step-num">6</div><div>Agent 4 渲染结果</div><div class="step-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: UI设计规范 -->
+<section class="slide" data-title="UI设计">
+  <p class="kicker">UI Design · UI设计规范</p>
+  <h2>现代科技感界面</h2>
+  <div class="grid g2 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">色彩方案</h4>
+      <div style="display:flex; gap:12px; margin:16px 0;">
+        <div style="flex:1; height:60px; background:linear-gradient(135deg, #0a0e27, #1a1f4e); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white;">主色调</div>
+        <div style="flex:1; height:60px; background:#00d4ff; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#000;">霓虹蓝</div>
+        <div style="flex:1; height:60px; background:#7b2ff7; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white;">霓虹紫</div>
+      </div>
+      <ul>
+        <li>深蓝渐变背景</li>
+        <li>白色 + 半透明文字</li>
+        <li>深色磨砂玻璃效果</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">视觉元素</h4>
+      <ul>
+        <li>毛玻璃效果 (backdrop-filter: blur)</li>
+        <li>霓虹光晕边框 (box-shadow + glow)</li>
+        <li>渐变按钮和卡片</li>
+        <li>微动画（hover发光、加载脉冲）</li>
+        <li>科技感图标和分隔线</li>
+      </ul>
+      <h4 style="color:var(--accent-1); margin-top:16px;">组件风格</h4>
+      <ul>
+        <li>卡片：圆角、半透明、发光边框</li>
+        <li>按钮：渐变背景、hover发光</li>
+        <li>进度条：渐变填充、粒子动画</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: 项目结构 -->
+<section class="slide" data-title="项目结构">
+  <p class="kicker">Structure · 项目结构</p>
+  <h2>目录规划</h2>
+  <div class="mt-l" style="margin-top:32px;">
+    <div class="card" style="font-family:monospace; font-size:14px; line-height:1.8;">
+      <pre style="margin:0;">
+Honor of King/
+├── backend/
+│   ├── main.py              # FastAPI入口
+│   ├── orchestrator.py      # Agent调度中心
+│   ├── agents/
+│   │   ├── data_collector.py    # Agent 1: 数据采集
+│   │   ├── data_analyzer.py     # Agent 2: 数据分析
+│   │   ├── bp_strategist.py     # Agent 3: BP策略
+│   │   └── result_presenter.py  # Agent 4: 结果呈现
+│   ├── data/
+│   │   ├── heroes.json
+│   │   ├── meta_data.json
+│   │   ├── counters.json
+│   │   └── ...
+│   └── utils/
+│       ├── crawler.py           # 爬虫工具
+│       └── analyzer.py         # 分析工具
+├── frontend/
+│   ├── src/
+│   │   ├── App.vue
+│   │   ├── components/
+│   │   │   ├── InputPanel.vue
+│   │   │   ├── ResultPanel.vue
+│   │   │   └── StatusPanel.vue
+│   │   └── api/
+│   └── package.json
+├── docs/
+└── README.md
+      </pre>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 13: 后续扩展 -->
+<section class="slide" data-title="后续扩展">
+  <p class="kicker">Future · 后续扩展</p>
+  <h2>系统发展方向</h2>
+  <div class="grid g3 mt-l" style="margin-top:32px;">
+    <div class="card">
+      <h4 style="color:var(--accent-1);">功能扩展</h4>
+      <ul>
+        <li>支持更多游戏模式</li>
+        <li>历史BP记录保存</li>
+        <li>多账号数据对比</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-2);">数据扩展</h4>
+      <ul>
+        <li>实时版本更新推送</li>
+        <li>职业比赛数据分析</li>
+        <li>高端局数据参考</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent-1);">算法扩展</h4>
+      <ul>
+        <li>机器学习模型预测</li>
+        <li>对手习惯分析</li>
+        <li>动态权重调整</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 14: 谢谢 -->
+<section class="slide" data-title="谢谢">
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <h1 style="font-size:72px; margin-bottom:24px;"><span class="gradient-text">谢谢</span></h1>
+    <p style="font-size:24px; color:var(--text-2);">王者荣耀智能BP系统设计汇报</p>
+    <p style="font-size:18px; color:var(--text-3); margin-top:48px;">多Agent架构 · 智能策略推荐 · 实时数据分析</p>
+  </div>
+</section>
+
+<script src="../../.claude/skills/html-ppt/assets/runtime.js"></script>
+</body>
+</html>

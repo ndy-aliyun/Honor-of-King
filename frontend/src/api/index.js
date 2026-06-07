@@ -6,6 +6,11 @@ export const api = {
     return response.json()
   },
 
+  async getHeroRoles() {
+    const response = await fetch(`${API_BASE_URL}/api/hero-roles`)
+    return response.json()
+  },
+
   async initialize() {
     const response = await fetch(`${API_BASE_URL}/api/initialize`, {
       method: 'POST'

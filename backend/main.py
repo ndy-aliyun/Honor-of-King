@@ -23,6 +23,7 @@ orchestrator = Orchestrator()
 
 class BPRequest(BaseModel):
     floor: int
+    position: str = ""  # 对抗路/中路/发育路/打野/游走
     team_picks: List[str] = []
     enemy_picks: List[str] = []
     banned: List[str] = []
@@ -46,6 +47,7 @@ async def analyze_bp(request: BPRequest):
     try:
         result = orchestrator.analyze_bp(
             floor=request.floor,
+            position=request.position,
             team_picks=request.team_picks,
             enemy_picks=request.enemy_picks,
             banned=request.banned
@@ -61,11 +63,29 @@ async def get_status():
 
 @app.get("/api/heroes")
 async def get_heroes():
-    """获取英雄列表"""
+    """获取英雄列表（以hero_roles.json为基准）"""
     import json
-    heroes_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'heroes.json')
+    data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
     try:
-        with open(heroes_path, 'r', encoding='utf-8') as f:
+        # 读取hero_roles.json作为主要英雄列表
+        roles_path = os.path.join(data_dir, 'hero_roles.json')
+        with open(roles_path, 'r', encoding='utf-8') as f:
+            roles_data = json.load(f)
+
+        # 构建英雄列表，使用hero_roles.json中的所有英雄
+        heroes = [{"name": name} for name in sorted(roles_data.get("hero_roles", {}).keys())]
+
+        return {"count": len(heroes), "heroes": heroes}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/hero-roles")
+async def get_hero_roles():
+    """获取英雄分路映射"""
+    import json
+    roles_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'hero_roles.json')
+    try:
+        with open(roles_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         return data
     except Exception as e:

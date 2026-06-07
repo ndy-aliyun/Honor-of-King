@@ -1,0 +1,244 @@
+{
+  "graph": {
+    "吕布": {
+      "strong_against": [
+        "花木兰",
+        "关羽"
+      ],
+      "weak_against": []
+    },
+    "花木兰": {
+      "strong_against": [
+        "老夫子"
+      ],
+      "weak_against": []
+    },
+    "关羽": {
+      "strong_against": [
+        "老夫子"
+      ],
+      "weak_against": []
+    },
+    "老夫子": {
+      "strong_against": [
+        "夏侯惇"
+      ],
+      "weak_against": []
+    },
+    "李白": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿"
+      ],
+      "weak_against": []
+    },
+    "韩信": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿"
+      ],
+      "weak_against": []
+    },
+    "兰陵王": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿",
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "阿轲": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿"
+      ],
+      "weak_against": []
+    },
+    "孙悟空": {
+      "strong_against": [
+        "鲁班七号"
+      ],
+      "weak_against": []
+    },
+    "露娜": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "貂蝉": {
+      "strong_against": [
+        "吕布"
+      ],
+      "weak_against": []
+    },
+    "小乔": {
+      "strong_against": [],
+      "weak_against": [
+        "兰陵王"
+      ]
+    },
+    "安琪拉": {
+      "strong_against": [],
+      "weak_against": [
+        "兰陵王"
+      ]
+    },
+    "鲁班七号": {
+      "strong_against": [],
+      "weak_against": [
+        "兰陵王",
+        "阿轲",
+        "李白"
+      ]
+    },
+    "后羿": {
+      "strong_against": [],
+      "weak_against": [
+        "兰陵王",
+        "阿轲",
+        "李白"
+      ]
+    },
+    "张良": {
+      "strong_against": [
+        "露娜",
+        "上官婉儿",
+        "兰陵王",
+        "阿轲"
+      ],
+      "weak_against": []
+    },
+    "东皇太一": {
+      "strong_against": [
+        "露娜",
+        "貂蝉",
+        "镜",
+        "兰陵王",
+        "阿轲"
+      ],
+      "weak_against": []
+    },
+    "盾山": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿"
+      ],
+      "weak_against": []
+    },
+    "伽罗": {
+      "strong_against": [
+        "盾山"
+      ],
+      "weak_against": []
+    },
+    "狄仁杰": {
+      "strong_against": [
+        "张良"
+      ],
+      "weak_against": []
+    },
+    "庄周": {
+      "strong_against": [
+        "张良",
+        "东皇太一"
+      ],
+      "weak_against": []
+    },
+    "鬼谷子": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "镜": {
+      "strong_against": [
+        "鲁班七号",
+        "后羿"
+      ],
+      "weak_against": []
+    },
+    "澜": {
+      "strong_against": [
+        "鲁班七号"
+      ],
+      "weak_against": []
+    },
+    "曜": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "马超": {
+      "strong_against": [
+        "关羽"
+      ],
+      "weak_against": []
+    },
+    "夏洛特": {
+      "strong_against": [
+        "吕布"
+      ],
+      "weak_against": []
+    },
+    "猪八戒": {
+      "strong_against": [
+        "吕布"
+      ],
+      "weak_against": []
+    },
+    "狂铁": {
+      "strong_against": [
+        "吕布"
+      ],
+      "weak_against": []
+    },
+    "不知火舞": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "司马懿": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "上官婉儿": {
+      "strong_against": [
+        "小乔"
+      ],
+      "weak_against": []
+    },
+    "裴擒虎": {
+      "strong_against": [
+        "鲁班七号"
+      ],
+      "weak_against": []
+    },
+    "百里玄策": {
+      "strong_against": [
+        "鲁班七号"
+      ],
+      "weak_against": []
+    },
+    "娜可露露": {
+      "strong_against": [
+        "鲁班七号"
+      ],
+      "weak_against": []
+    },
+    "甄姬": {
+      "strong_against": [],
+      "weak_against": []
+    },
+    "王昭君": {
+      "strong_against": [
+        "兰陵王"
+      ],
+      "weak_against": []
+    }
+  }
+}

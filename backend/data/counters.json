@@ -1,3 +1,358 @@
 {
-  "counters": []
+  "counters": [
+    {
+      "hero_a": "吕布",
+      "hero_b": "花木兰",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "吕布",
+      "hero_b": "关羽",
+      "win_rate_a": 0.56,
+      "counter_level": "slight"
+    },
+    {
+      "hero_a": "花木兰",
+      "hero_b": "老夫子",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "关羽",
+      "hero_b": "老夫子",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "老夫子",
+      "hero_b": "夏侯惇",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "李白",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.62,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "李白",
+      "hero_b": "后羿",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "韩信",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "韩信",
+      "hero_b": "后羿",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "兰陵王",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.65,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "兰陵王",
+      "hero_b": "后羿",
+      "win_rate_a": 0.63,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "兰陵王",
+      "hero_b": "小乔",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "阿轲",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "阿轲",
+      "hero_b": "后羿",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "孙悟空",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "露娜",
+      "hero_b": "小乔",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "貂蝉",
+      "hero_b": "吕布",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "小乔",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.38,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "安琪拉",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.4,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "鲁班七号",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.35,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "鲁班七号",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.38,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "鲁班七号",
+      "hero_b": "李白",
+      "win_rate_a": 0.4,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "后羿",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.37,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "后羿",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.4,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "后羿",
+      "hero_b": "李白",
+      "win_rate_a": 0.42,
+      "counter_level": "weak"
+    },
+    {
+      "hero_a": "张良",
+      "hero_b": "露娜",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "张良",
+      "hero_b": "上官婉儿",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "张良",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "张良",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.56,
+      "counter_level": "slight"
+    },
+    {
+      "hero_a": "东皇太一",
+      "hero_b": "露娜",
+      "win_rate_a": 0.62,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "东皇太一",
+      "hero_b": "貂蝉",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "东皇太一",
+      "hero_b": "镜",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "东皇太一",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "东皇太一",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "盾山",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.62,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "盾山",
+      "hero_b": "后羿",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "伽罗",
+      "hero_b": "盾山",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "狄仁杰",
+      "hero_b": "张良",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "庄周",
+      "hero_b": "张良",
+      "win_rate_a": 0.62,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "庄周",
+      "hero_b": "东皇太一",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "鬼谷子",
+      "hero_b": "小乔",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "镜",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.6,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "镜",
+      "hero_b": "后羿",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "澜",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "曜",
+      "hero_b": "小乔",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "马超",
+      "hero_b": "关羽",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "夏洛特",
+      "hero_b": "吕布",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "猪八戒",
+      "hero_b": "吕布",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "狂铁",
+      "hero_b": "吕布",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "不知火舞",
+      "hero_b": "小乔",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "司马懿",
+      "hero_b": "小乔",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "上官婉儿",
+      "hero_b": "小乔",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "裴擒虎",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "百里玄策",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.58,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "娜可露露",
+      "hero_b": "鲁班七号",
+      "win_rate_a": 0.57,
+      "counter_level": "strong"
+    },
+    {
+      "hero_a": "甄姬",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.55,
+      "counter_level": "slight"
+    },
+    {
+      "hero_a": "甄姬",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.54,
+      "counter_level": "slight"
+    },
+    {
+      "hero_a": "王昭君",
+      "hero_b": "兰陵王",
+      "win_rate_a": 0.56,
+      "counter_level": "slight"
+    },
+    {
+      "hero_a": "王昭君",
+      "hero_b": "阿轲",
+      "win_rate_a": 0.55,
+      "counter_level": "slight"
+    }
+  ]
 }

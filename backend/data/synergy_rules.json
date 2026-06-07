@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "condition": "team_has_坦克",
+      "synergy_roles": [
+        "射手",
+        "法师"
+      ],
+      "reason": "坦克与射手、法师形成良好配合"
+    },
+    {
+      "condition": "team_has_战士",
+      "synergy_roles": [
+        "法师",
+        "射手"
+      ],
+      "reason": "战士与法师、射手形成良好配合"
+    },
+    {
+      "condition": "team_has_刺客",
+      "synergy_roles": [
+        "坦克",
+        "辅助"
+      ],
+      "reason": "刺客与坦克、辅助形成良好配合"
+    },
+    {
+      "condition": "team_has_法师",
+      "synergy_roles": [
+        "坦克",
+        "战士"
+      ],
+      "reason": "法师与坦克、战士形成良好配合"
+    },
+    {
+      "condition": "team_has_射手",
+      "synergy_roles": [
+        "坦克",
+        "辅助"
+      ],
+      "reason": "射手与坦克、辅助形成良好配合"
+    },
+    {
+      "condition": "team_has_辅助",
+      "synergy_roles": [
+        "射手",
+        "法师"
+      ],
+      "reason": "辅助与射手、法师形成良好配合"
+    }
+  ]
+}

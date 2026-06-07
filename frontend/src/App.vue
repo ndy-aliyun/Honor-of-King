@@ -12,6 +12,7 @@
         <div class="left-panel">
           <InputPanel
             :heroes="heroes"
+            :heroRoles="heroRoles"
             :analyzing="analyzing"
             @analyze="handleAnalyze"
           />
@@ -48,6 +49,7 @@ export default {
   data() {
     return {
       heroes: [],
+      heroRoles: {},
       recommendations: [],
       agentStatus: {
         data_collection: 'pending',
@@ -60,6 +62,7 @@ export default {
   },
   mounted() {
     this.loadHeroes()
+    this.loadHeroRoles()
   },
   methods: {
     async loadHeroes() {
@@ -68,6 +71,14 @@ export default {
         this.heroes = data.heroes.map(h => h.name)
       } catch (error) {
         console.error('加载英雄列表失败:', error)
+      }
+    },
+    async loadHeroRoles() {
+      try {
+        const data = await api.getHeroRoles()
+        this.heroRoles = data.hero_roles
+      } catch (error) {
+        console.error('加载英雄分路数据失败:', error)
       }
     },
     async initializeData() {

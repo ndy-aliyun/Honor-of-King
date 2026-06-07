@@ -90,9 +90,9 @@ class Analyzer:
             if hero_a not in graph:
                 graph[hero_a] = {"strong_against": [], "weak_against": []}
 
-            if win_rate > 0.58:
+            if win_rate > 0.55:
                 graph[hero_a]["strong_against"].append(hero_b)
-            elif win_rate < 0.42:
+            elif win_rate < 0.45:
                 graph[hero_a]["weak_against"].append(hero_b)
 
         result = {"graph": graph}
